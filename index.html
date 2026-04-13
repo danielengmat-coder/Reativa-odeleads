@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook de Vendas: Renovação de Frota - G30 A.I</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Biblioteca html2pdf para geração de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Ajustes para o PDF */
+        .pdf-exporting {
+            background-color: white !important;
+            width: 1024px !important; /* Força uma largura fixa de desktop */
+            max-width: 1024px !important;
+            margin: 0 auto !important;
+        }
+        .pdf-exporting .max-w-5xl {
+            max-width: 100% !important;
+        }
+        /* Protege blocos de serem cortados ao meio na quebra de página */
+        .avoid-break {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        /* Estilo da linha do tempo da cadência */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 2rem;
+            top: 2rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #fdba74; /* orange-300 */
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased" id="content-to-export">
+
+    <!-- Header G30 A.I -->
+    <header class="bg-slate-900 border-b-4 border-orange-500 text-white shadow-xl py-10 px-4 sm:px-6 lg:px-8 mb-10 html2pdf__page-break">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="text-4xl text-orange-500 font-extrabold tracking-tighter">G30<span class="text-white text-2xl font-light ml-1">A.I</span></span>
+                    <span class="h-8 w-px bg-slate-700 mx-2"></span>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight"> Super Funil: Reativação da Base de clientes</h1>
+                </div>
+                <p class="text-slate-400 text-lg max-w-3xl leading-relaxed">
+                    Ferramenta de execução de vendas focada na base de clientes. Siga a cadência de contatos e utilize o script dinâmico para alavancar recompras, consignações e indicações.
+                </p>
+            </div>
+            
+            <!-- Botão de Download PDF -->
+            <button id="btn-download" onclick="downloadPDF()" class="bg-orange-600 hover:bg-orange-500 text-white border border-orange-500 px-6 py-3 rounded-lg shadow-lg flex items-center justify-center gap-2 transition-colors text-sm font-bold whitespace-nowrap html2pdf__ignore">
+                <span class="text-xl">&#x1F4E5;</span> Baixar em PDF
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-12">
+
+        <!-- SEÇÃO 1: A CADÊNCIA -->
+        <section id="section-cadence" class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden html2pdf__page-break">
+            <div class="p-6 sm:p-8 border-b border-slate-100 bg-orange-50">
+                <h2 class="text-2xl font-black text-slate-900 flex items-center gap-2 uppercase tracking-wide">
+                    <span class="text-orange-500">&#x23F1;</span> 1. A Cadência de Contato
+                </h2>
+                <p class="text-slate-600 mt-2 text-lg">
+                    Siga rigorosamente o fluxo de tentativas abaixo. A regra de ouro é: <strong>após o 4º passo sem resposta, desista no momento.</strong>
+                </p>
+            </div>
+            
+            <div class="p-6 sm:p-10 relative">
+                <!-- Step 1 -->
+                <div class="relative pl-16 sm:pl-20 pb-10 timeline-item avoid-break">
+                    <div class="timeline-line"></div>
+                    <div class="absolute left-0 top-0 w-12 h-12 bg-orange-100 border-2 border-orange-500 rounded-full flex items-center justify-center text-2xl z-10 shadow-sm">
+                        &#x1F4DE;
+                    </div>
+                    <h4 class="font-bold text-xl text-slate-800 mb-2">3 Ligações Tradicionais</h4>
+                    <p class="text-slate-600 mb-4 text-lg">Ligue 3 vezes seguidas até cair na caixa postal, uma atrás da outra.</p>
+                    <div class="bg-slate-50 border-l-4 border-slate-800 text-slate-700 px-4 py-3 rounded-r-lg">
+                        <span class="font-bold text-slate-900">Objetivo:</span> Ativar o gatilho de urgência e forçar o cliente a atender por curiosidade/preocupação.
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative pl-16 sm:pl-20 pb-10 timeline-item avoid-break">
+                    <div class="timeline-line"></div>
+                    <div class="absolute left-0 top-0 w-12 h-12 bg-orange-100 border-2 border-orange-500 rounded-full flex items-center justify-center text-2xl z-10 shadow-sm">
+                        &#x1F4F9;
+                    </div>
+                    <h4 class="font-bold text-xl text-slate-800 mb-2">1 Chamada de Vídeo</h4>
+                    <p class="text-slate-600 mb-4 text-lg">Faça uma tentativa de ligação por vídeo pelo WhatsApp.</p>
+                    <div class="bg-slate-50 border-l-4 border-slate-800 text-slate-700 px-4 py-3 rounded-r-lg">
+                        <span class="font-bold text-slate-900">Objetivo:</span> Ativar o gatilho de quebra de padrão. Poucas lojas fazem isso, o cliente se surpreende.
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative pl-16 sm:pl-20 pb-10 timeline-item avoid-break">
+                    <div class="timeline-line"></div>
+                    <div class="absolute left-0 top-0 w-12 h-12 bg-orange-100 border-2 border-orange-500 rounded-full flex items-center justify-center text-2xl z-10 shadow-sm">
+                        &#x1F3A5;
+                    </div>
+                    <h4 class="font-bold text-xl text-slate-800 mb-2">1 Mensagem de Vídeo (Estilo Bolinha)</h4>
+                    <p class="text-slate-600 mb-4 text-lg">Grave um vídeo rápido diretamente no WhatsApp com o seguinte roteiro:</p>
+                    <div class="bg-orange-50 border border-orange-200 p-5 rounded-lg italic text-slate-800 text-lg relative group shadow-inner">
+                        "[Nome do cliente], me ajuda aqui... te liguei agora a pouco 3x porque estava revisando os clientes VIPs aqui da [Nome da loja] e vi que já faz um tempo que você comprou seu carro com a gente. Não sei se você já está pensando em trocar por um mais novo ou vender. Me dá um retorno?"
+                        <button onclick="copyText(this)" class="absolute top-3 right-3 bg-white border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-1 rounded text-sm transition-colors font-semibold shadow-sm html2pdf__ignore">Copiar</button>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative pl-16 sm:pl-20 timeline-item avoid-break">
+                    <div class="absolute left-0 top-0 w-12 h-12 bg-orange-500 text-white rounded-full flex items-center justify-center text-2xl z-10 shadow-md">
+                        &#x1F507;
+                    </div>
+                    <h4 class="font-bold text-xl text-slate-800 mb-2">O Áudio Mudo (Após 3 horas)</h4>
+                    <p class="text-slate-600 mb-4 text-lg">Se não houver resposta, espere 3 horas. Grave um áudio de 10 segundos em total silêncio. Logo em seguida, envie a mensagem de texto abaixo:</p>
+                    <div class="bg-orange-50 border border-orange-200 p-5 rounded-lg italic text-slate-800 text-lg relative group shadow-inner">
+                        "[Nome do cliente] você acha que faz sentido para você?"
+                        <button onclick="copyText(this)" class="absolute top-3 right-3 bg-white border border-orange-200 hover:bg-orange-100 text-orange-700 px-3 py-1 rounded text-sm transition-colors font-semibold shadow-sm html2pdf__ignore">Copiar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: O SCRIPT DE VENDAS -->
+        <section id="section-script" class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden html2pdf__page-break">
+            <div class="p-6 sm:p-8 border-b border-slate-100 bg-slate-900 text-white">
+                <h2 class="text-2xl font-black flex items-center gap-2 uppercase tracking-wide">
+                    <span class="text-orange-500">&#x1F4AC;</span> 2. Script de Abordagem G30
+                </h2>
+                <p class="text-slate-300 mt-2 text-lg">
+                    Siga o roteiro passo a passo durante o contato com o cliente.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-10 space-y-10">
+                
+                <!-- PASSO 1 -->
+                <div class="avoid-break">
+                    <h3 class="text-xl font-bold text-slate-900 border-b-2 border-orange-100 pb-2 mb-4">1. Apresentação</h3>
+                    <div class="bg-slate-100 text-slate-600 px-4 py-2 rounded text-sm mb-4 font-medium flex items-center gap-2">
+                        <span class="text-orange-500 text-lg">&#x1F4A1;</span> Aja com energia, tom amigável e demonstre familiaridade.
+                    </div>
+                    <div class="text-lg text-slate-800 leading-relaxed font-medium bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        "Oi, aqui é o <strong>[Seu Nome]</strong> da <strong>[NOME DA LOJA]</strong>, onde você comprou seu carro com a gente um tempo atrás! Você pode me ajudar bem rápido? Estava revisando nossa base de clientes da casa e lembrei de você."
+                    </div>
+                </div>
+
+                <!-- PASSO 2 -->
+                <div class="avoid-break">
+                    <h3 class="text-xl font-bold text-slate-900 border-b-2 border-orange-100 pb-2 mb-4">2. Diagnóstico & Gancho</h3>
+                    <div class="bg-slate-100 text-slate-600 px-4 py-2 rounded text-sm mb-4 font-medium flex items-center gap-2">
+                        <span class="text-orange-500 text-lg">&#x1F4A1;</span> Mantenha um tom firme e consultivo. Jogue a "Cartada da Parcela" logo em seguida.
+                    </div>
+                    <div class="text-lg text-slate-800 leading-relaxed font-medium bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+                        "<strong>[Nome do cliente]</strong>, você já está pensando em fazer um upgrade e trocar o seu carro atual por um mais novo, ou a sua ideia no momento seria apenas vender?"
+                        <br><br>
+                        <span class="inline-block bg-orange-500 text-white px-3 py-1.5 rounded text-sm font-bold mb-3 uppercase tracking-wider shadow-sm">A Cartada da Parcela</span>
+                        <br>
+                        "Inclusive, me tira uma dúvida: <strong>seria interessante pra você continuar pagando a mesma parcela, [nome do cliente], só que agora andando em um carro muito mais novo?</strong>"
+                    </div>
+                </div>
+
+                <!-- RAMIFICAÇÃO -->
+                <div class="mt-8 pt-8 border-t-2 border-dashed border-slate-300">
+                    <h3 class="text-2xl font-black text-center text-slate-900 mb-8">3. Qual foi a resposta do cliente?</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        
+                        <!-- CAMINHO A: TROCA -->
+                        <div class="bg-white rounded-xl border-2 border-orange-400 overflow-hidden shadow-lg relative avoid-break">
+                            <div class="bg-orange-500 text-white text-center py-3 font-bold text-lg uppercase tracking-wider">
+                                Se ele quer Trocar/Vender
+                            </div>
+                            <div class="p-6">
+                                <div class="bg-orange-50 text-orange-800 px-3 py-2 rounded text-sm mb-4 font-medium">
+                                    Apresente as vantagens com entusiasmo e feche o agendamento de visita com alternativas duplas.
+                                </div>
+                                <div class="text-base text-slate-800 leading-relaxed">
+                                    "Maravilha! Olha só: nós estamos com um programa focado nos clientes da casa para te ajudar a Vender e Trocar seu carro com Estratégia aqui na <strong>[NOME DA LOJA]</strong>. Isso pode te gerar uma avaliação bem maior pelo seu veículo para usar na troca, garantindo essa condição de parcela. As vantagens são incríveis:"
+                                    <br><br>
+                                    <ul class="list-disc pl-5 space-y-2 font-medium bg-slate-50 p-4 rounded border border-slate-100">
+                                        <li>Avaliação pelo melhor valor de mercado para clientes da casa.</li>
+                                        <li>Toda a segurança e burocracia da transferência por nossa conta.</li>
+                                        <li>Usamos o seu carro atual como alavanca para você sair de carro novo sem pesar no bolso.</li>
+                                    </ul>
+                                    <br>
+                                    "<strong>[Nome do cliente]</strong>, a procura por carros como o seu está alta, e para garantir essa condição para você que já é cliente, preciso fazer uma avaliação sem compromisso. Quero agendar sua visita para você vir até a loja tomar um café, a gente avalia seu carro na hora, simula as parcelas e você já vê as novidades do nosso estoque. A loja fica na <strong>[ENDEREÇO DA LOJA]</strong>.
+                                    <br><br>
+                                    <span class="text-orange-600 font-bold block bg-orange-50 p-3 rounded text-center border border-orange-200">Consegue vir hoje à tarde ou amanhã pela manhã? Se for de tarde, você prefere às 14:00 ou às 16:00? Se for pela manhã, prefere às 09:00 ou às 11:00?</span>"
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CAMINHO B: INDICAÇÃO -->
+                        <div class="bg-white rounded-xl border-2 border-slate-300 overflow-hidden shadow-sm relative avoid-break">
+                            <div class="bg-slate-200 text-slate-700 text-center py-3 font-bold text-lg uppercase tracking-wider">
+                                Se ele NÃO quer trocar
+                            </div>
+                            <div class="p-6">
+                                <div class="bg-slate-50 text-slate-600 px-3 py-2 rounded text-sm mb-4 font-medium border border-slate-200">
+                                    Seja leve e crie conexão. Foque no ganho financeiro extra (Pix Premiado).
+                                </div>
+                                <div class="text-base text-slate-800 leading-relaxed">
+                                    "<strong>[Nome do cliente]</strong>, que bom saber que você está feliz com a conquista do seu carro! E caso você queira ganhar um dinheiro extra, continuamos com a nossa promoção do pix premiado:
+                                    <br><br>
+                                    <span class="text-slate-900 font-bold block bg-slate-100 p-4 rounded text-center border border-slate-300 text-lg">
+                                        Ao indicar um amigo que compre o veículo em nossa loja você ganha um pix. Topa indicar seus amigos e familiares?
+                                    </span>"
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CONCLUSÃO -->
+                <div class="text-center pt-10 mt-10 border-t border-slate-200 avoid-break">
+                    <span class="text-5xl mb-4 block">&#x1F3C6;</span>
+                    <h3 class="text-2xl font-black text-slate-900 uppercase">Atendimento Concluído</h3>
+                    <p class="text-slate-500 mt-2 text-lg">Registre no CRM todas as informações e o agendamento conquistado.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ESTATÍSTICAS / O PORQUÊ -->
+        <section id="section-stats" class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden html2pdf__page-break">
+            <div class="p-6 sm:p-8 border-b border-slate-100 bg-slate-900 text-white">
+                <h2 class="text-2xl font-black flex items-center gap-2 uppercase tracking-wide">
+                    <span class="text-orange-500">&#x1F4C8;</span> 3. Por que não desistir?
+                </h2>
+                <p class="text-slate-300 mt-2 text-lg">
+                    Dados provam que vendedores consistentes convertem mais. Veja o impacto de aplicar os 4 pontos de contato da A.I.
+                </p>
+            </div>
+            
+            <div class="p-6 sm:p-10">
+                <div class="chart-container">
+                    <canvas id="conversionChart"></canvas>
+                </div>
+                <div class="mt-8 text-center text-lg text-slate-700 bg-orange-50 p-6 rounded-lg border border-orange-200 font-medium">
+                    A combinação de <strong>múltiplos canais (Voz, Vídeo, Mensagem)</strong> quebra o padrão do cliente. O <strong>Áudio Mudo</strong> final gera curiosidade instintiva e chega a reativar até 40% das conversas que pareciam perdidas.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-slate-500 text-sm">
+        Desenvolvido com métricas <span class="font-bold text-slate-800">G30 A.I</span>
+    </footer>
+
+    <script>
+        // Função simples para copiar os scripts da Cadência
+        function copyText(button) {
+            const textToCopy = button.parentElement.textContent.replace('Copiar', '').trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = button.innerText;
+                button.innerText = 'Copiado!';
+                button.classList.add('bg-green-100', 'text-green-700', 'border-green-300');
+                button.classList.remove('text-orange-700');
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.classList.remove('bg-green-100', 'text-green-700', 'border-green-300');
+                    button.classList.add('text-orange-700');
+                }, 2000);
+            });
+        }
+
+        // Gráfico atualizado com cores do tema Laranja (G30 A.I)
+        function initChart() {
+            const ctx = document.getElementById('conversionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Só 1 Ligação', '2 Ligações', '3 Ligações', 'Cadência Completa (4 passos)'],
+                    datasets: [{
+                        label: 'Taxa de Retorno de Clientes (%)',
+                        data: [15, 28, 45, 82],
+                        backgroundColor: [
+                            'rgba(253, 186, 116, 0.5)', // orange-300
+                            'rgba(251, 146, 60, 0.7)',  // orange-400
+                            'rgba(249, 115, 22, 0.9)',  // orange-500
+                            'rgba(234, 88, 12, 1)'      // orange-600
+                        ],
+                        borderColor: [
+                            'rgba(251, 146, 60, 1)',
+                            'rgba(249, 115, 22, 1)',
+                            'rgba(234, 88, 12, 1)',
+                            'rgba(194, 65, 12, 1)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false, // Desabilitado para garantir carregamento instantâneo no PDF
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + '% de Retorno';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Taxa de Resposta (%)',
+                                font: { weight: 'bold' }
+                            }
+                        },
+                        x: {
+                            ticks: { font: { weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Função de Download do PDF Integrada
+        function downloadPDF() {
+            const btnDownload = document.getElementById('btn-download');
+            const element = document.getElementById('content-to-export');
+            
+            // UI Feedback
+            const originalBtnHtml = btnDownload.innerHTML;
+            btnDownload.innerHTML = '<span class="text-xl animate-spin">&#x21BB;</span> Gerando...';
+            btnDownload.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            element.classList.add('pdf-exporting');
+
+            const opt = {
+                margin:       [12, 10, 15, 10], // Margens superior, esquerda, inferior, direita (mm)
+                filename:     'G30_AI_Playbook_Renovacao.pdf',
+                image:        { type: 'jpeg', quality: 1.0 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: true, 
+                    logging: false,
+                    windowWidth: 1024 // Trava a largura renderizada
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btnDownload.innerHTML = originalBtnHtml;
+                btnDownload.classList.remove('opacity-75', 'cursor-not-allowed');
+                element.classList.remove('pdf-exporting');
+            }).catch(err => {
+                console.error("Erro ao gerar PDF: ", err);
+                btnDownload.innerHTML = originalBtnHtml;
+                btnDownload.classList.remove('opacity-75', 'cursor-not-allowed');
+                element.classList.remove('pdf-exporting');
+                alert('Houve um problema ao gerar o PDF. Tente novamente.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+        });
+    </script>
+</body>
+</html>
